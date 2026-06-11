@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Kế Hoạch SEO & Website - Tháng 6/2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c41e3a; /* Red Timona */
+            --secondary: #1a237e; /* Navy Blue */
+            --success: #2ec4b6; /* Turquoise Green */
+            --warning: #ff9f1c; /* Sun Yellow */
+            --info: #4361ee; /* Royal Blue */
+            --danger: #e71d36; /* Rose Red */
+            --bg-color: #f8fafd;
+            --card-bg: #ffffff;
+            --text-main: #2b2d42;
+            --text-muted: #8d99ae;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-main);
+            padding: 30px;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 50px rgba(26, 35, 126, 0.05);
+            border: 1px solid rgba(26, 35, 126, 0.03);
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Decorative gradient bar */
+        .dashboard-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 24px 24px 0 0;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f0f3f8;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        .header .subtitle {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--secondary);
+            font-size: 34px;
+            font-weight: 800;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Overview Section */
+        .overview-box {
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.02) 0%, rgba(196, 30, 58, 0.02) 100%);
+            border: 1px dashed rgba(26, 35, 126, 0.15);
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .overview-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ov-item {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(26, 35, 126, 0.05);
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+        }
+
+        .ov-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .ov-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .ov-value-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--info);
+            line-height: 1.4;
+        }
+
+        /* Cards Layout */
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(26, 35, 126, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(26, 35, 126, 0.06);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .card.card-blue::after { background: var(--info); }
+        .card.card-green::after { background: var(--success); }
+        .card.card-yellow::after { background: var(--warning); }
+
+        .card-header {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eef2f6;
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .feature-list.check li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .feature-list.dot li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+            line-height: 1.1;
+        }
+
+        /* Alert/Highlight Box */
+        .highlight-box {
+            background: rgba(46, 196, 182, 0.05);
+            border: 1px dashed rgba(46, 196, 182, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .highlight-box p {
+            font-size: 1rem;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .text-green { color: #1b857a; font-weight: 700; font-size: 1.05rem; }
+        
+        /* KPI Rows */
+        .kpi-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .kpi-row:last-child {
+            border-bottom: none;
+        }
+
+        .kpi-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .kpi-target {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .badge-warning { background: rgba(255, 159, 28, 0.1); color: #d97706; }
+        .badge-info { background: rgba(67, 97, 238, 0.1); color: var(--info); }
+
+        /* Warning Section */
+        .danger-wrap {
+            background: rgba(196, 30, 58, 0.03);
+            border: 1px solid rgba(196, 30, 58, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .danger-title {
+            color: var(--primary);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed rgba(196, 30, 58, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .danger-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .danger-item {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            border: 1px solid #f0f4f8;
+            border-left: 4px solid var(--primary);
+        }
+
+        .danger-item h4 {
+            color: var(--secondary);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .danger-item p {
+            font-size: 0.95rem;
+            color: #4a4e69;
+            line-height: 1.7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 15, 30, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            border-radius: 20px;
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        .modal-trigger {
+            display: inline-block;
+            margin-top: 10px;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid rgba(26, 35, 126, 0.1);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .modal-trigger:hover {
+            background: rgba(26, 35, 126, 0.02);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .overview-grid { grid-template-columns: 1fr; }
+            body { padding: 15px; }
+            .dashboard-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="subtitle">BÁO CÁO CẬP NHẬT - TIMONA ACADEMY</div>
+            <h1>Báo Cáo Tình Hình SEO & Website</h1>
+            <p>Cập nhật đến ngày: 10/06/2026</p>
+        </div>
+
+        <!-- Đánh Giá Tổng Quan 5 Tháng -->
+        <div class="overview-box">
+            <div class="overview-title">Đánh Giá Tổng Quan 5 Tháng Đầu Năm 2026</div>
+            <div class="overview-grid">
+                
+                <div class="ov-item">
+                    <div class="ov-label">Traffic Trung Bình</div>
+                    <div class="ov-value">3.500<span style="font-size: 1rem; color: var(--text-muted);">/tháng</span></div>
+                </div>
+
+                <div class="ov-item">
+                    <div class="ov-label">Nhận Diện 22 USP</div>
+                    <div class="ov-value">91.6%</div>
+                </div>
+
+                <div class="ov-item" style="grid-column: 1 / -1; border-left: 4px solid var(--success);">
+                    <div class="ov-label">Định Vị Thương Hiệu</div>
+                    <div class="ov-value-text" style="color: #1b857a;">AI đã ghi nhận Timona là "Học viện thẩm mỹ chuẩn Y Khoa"</div>
+                </div>
+
+                <div class="ov-item">
+                    <div class="ov-label">AI Rec (Hướng Nghiệp)</div>
+                    <div class="ov-value-text" style="color: #1b857a;">Cam kết: Top 3</div>
+                    <div style="font-size: 0.85rem; color: #d97706; margin-top: 4px; font-weight: 600;">Đang dao động Top 5</div>
+                </div>
+
+                <div class="ov-item">
+                    <div class="ov-label">AI Rec (Điều Trị Y Khoa)</div>
+                    <div class="ov-value-text" style="color: #1b857a;">Cam kết: Top 1</div>
+                    <div style="font-size: 0.85rem; color: #d97706; margin-top: 4px; font-weight: 600;">Đang dao động Top 3-5</div>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 14px; text-align: center;">
+                <a href="https://docs.google.com/spreadsheets/d/1DjalpQ1mteUhBIt3zMt2Cnkjcni8Hh2qN39XuMXKmVc/edit?gidzl=TNy7DV-d4XTrOm0wzhmJ67jc1p3lwHnFP38DPBllIaavO5rgvUn85pqt2cw-w14JCZDMFZQwwYCR_g4L6G&pli=1&gid=41776158#gid=41776158"
+                    target="_blank"
+                    style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--info); text-decoration: none; background: rgba(67, 97, 238, 0.06); border: 1px solid rgba(67, 97, 238, 0.15); padding: 6px 14px; border-radius: 20px; transition: all 0.2s ease;"
+                    onmouseover="this.style.background='rgba(67,97,238,0.12)'; this.style.transform='translateY(-1px)';"
+                    onmouseout="this.style.background='rgba(67,97,238,0.06)'; this.style.transform='translateY(0)';">
+                    📊 KPI
+                </a>
+            </div>
+        </div>
+
+        <div class="cards-list">
+            
+            <!-- 1. Core Update -->
+            <div class="card card-blue">
+                <div class="card-header">1. Core Update Lần 2/2026</div>
+                <p style="font-weight: 600; color: var(--info); margin-bottom: 15px; font-size: 1.05rem;">Đã hoàn thành update. Những thay đổi chính:</p>
+                <ul class="feature-list check">
+                    <li>Google tiếp tục ưu tiên nội dung hữu ích, chuyên sâu và giải quyết trực tiếp nhu cầu tìm kiếm của người dùng.</li>
+                    <li>Các website có uy tín thương hiệu cao, nội dung tốt, UX tốt được đánh giá tích cực hơn hẳn.</li>
+                    <li>E-E-A-T (Kinh nghiệm, Chuyên môn, Thẩm quyền, Độ tin cậy) tiếp tục là yếu tố quan trọng hàng đầu.</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><b>Đánh giá Timona Academy:</b> Website đang trong diện đánh giá TỐT.</p>
+                    <p>Website được sắp xếp lại thứ hạng trong nhóm website uy tín. <br>
+                    <span class="text-green">Tăng hạng từ ~6.000.000 lên ~1.000.000 (So với hồi đầu năm).</span></p>
+                </div>
+            </div>
+
+            <!-- 2. Định hướng -->
+            <div class="card card-green">
+                <div class="card-header">2. Định Hướng 2 Tháng Cao Điểm</div>
+                <ul class="feature-list dot">
+                    <li><b>Tối ưu bài viết hiện tại:</b> Thừa lúc website đang được Google đánh giá tốt, tiến hành fix toàn bộ bài viết theo thứ tự ưu tiên: <br>
+                    <i style="color: var(--text-muted); font-size: 0.95rem; display: inline-block; margin-top: 5px; margin-bottom: 10px;">Các bài mang lại khách hàng tiềm năng &nbsp;&rarr;&nbsp; Các bài mang lại traffic cao.</i>
+                    
+                    <div style="background: rgba(46, 196, 182, 0.05); border-left: 3px solid var(--success); padding: 15px; border-radius: 0 8px 8px 0; margin-top: 10px;">
+                        <p style="font-weight: 600; color: var(--secondary); margin-bottom: 8px;">Thứ tự fix bài chi tiết (Tổng 83 bài):</p>
+                        <ul style="list-style-type: decimal; margin-left: 20px; font-size: 0.95rem; color: var(--text-main); line-height: 1.8;">
+                            <li><a href="https://docs.google.com/spreadsheets/d/1DjalpQ1mteUhBIt3zMt2Cnkjcni8Hh2qN39XuMXKmVc/edit?gidzl=TNy7DV-d4XTrOm0wzhmJ67jc1p3lwHnFP38DPBllIaavO5rgvUn85pqt2cw-w14JCZDMFZQwwYCR_g4L6G&pli=1&gid=1417730597#gid=1417730597" target="_blank" style="color: var(--info); text-decoration: none; font-weight: 500;">Từ khóa giai đoạn 2</a> - Số lượng 67 bài</li>
+                            <li><a href="https://docs.google.com/spreadsheets/d/1DjalpQ1mteUhBIt3zMt2Cnkjcni8Hh2qN39XuMXKmVc/edit?gidzl=TNy7DV-d4XTrOm0wzhmJ67jc1p3lwHnFP38DPBllIaavO5rgvUn85pqt2cw-w14JCZDMFZQwwYCR_g4L6G&pli=1&gid=533501257#gid=533501257" target="_blank" style="color: var(--info); text-decoration: none; font-weight: 500;">Từ khóa chính</a> - Số lượng 16 bài</li>
+                        </ul>
+                        <div style="margin-top: 12px; font-size: 0.9rem; color: #4a4e69;">
+                            <span style="display: block; margin-bottom: 4px;">⏱️ <b>Tiến độ:</b> Sửa trong vòng 3 tuần (2 tuần sửa, 1 tuần kiểm tra hiệu quả).</span>
+                            <span style="display: block; margin-bottom: 4px;">📊 <b>Mục tiêu:</b> Cuối tháng sẽ báo cáo lại tỷ lệ % lên top của 2 nhóm từ khóa này.</span>
+                            <span style="display: block; margin-bottom: 12px;">🚀 <b>Kế hoạch tháng 7:</b> Triển khai nhóm từ khóa giai đoạn 1 và 3.</span>
+                            
+                            <!-- Search Intent Modal Trigger -->
+                            <div class="modal-trigger" onclick="openModal()">
+                                💡 Sửa bài viết theo hướng Search Intent (Bấm để xem chi tiết)
+                            </div>
+                        </div>
+                    </div>
+                    </li>
+                    <li style="margin-top: 20px;"><b>Tạm ngưng nội dung mới:</b> Khoan viết thêm bài mới, tập trung xây dựng bài viết cũ và thiết lập liên kết nội bộ (internal link) thật vững chắc trước.</li>
+                </ul>
+            </div>
+
+            <!-- 3. KPI -->
+            <div class="card card-yellow">
+                <div class="card-header">3. Tình Hình KPI (Từ Tháng 5)</div>
+                <div style="background: rgba(231, 29, 54, 0.05); border-left: 3px solid var(--danger); padding: 15px; border-radius: 0 8px 8px 0; margin-bottom: 15px;">
+                    <p style="color: var(--danger); font-weight: 700; font-size: 1.05rem; margin: 0 0 5px 0;">⚠️ Do thời gian trước website bị chặn AI Bot. Vừa mở lại hôm 15/5.</p>
+                    <p style="font-size: 0.95rem; color: var(--text-main); margin: 0; line-height: 1.6;">Nên cần đợi ít nhất 1 - 2 tháng cho AI có thời gian học và tiếp nhận thông tin (Số thời gian trung bình của các AI thịnh hành hiện nay).</p>
+                </div>
+                <p style="font-size: 1.05rem; margin-bottom: 20px;">
+                    <b style="color: var(--secondary);">Nên xin chạy lại KPI của tháng 5:</b>
+                </p>
+                
+                <div class="kpi-row">
+                    <div>
+                        <div class="kpi-name">Top Recommendation AI (Câu hỏi Tìm hiểu - hướng nghiệp)</div>
+                        <div class="kpi-target">Đang dao động Top 5</div>
+                    </div>
+                    <div class="badge badge-warning">Cam kết: Top 3</div>
+                </div>
+
+                <div class="kpi-row">
+                    <div>
+                        <div class="kpi-name">Top Recommendation AI (Điều trị Y Khoa)</div>
+                        <div class="kpi-target">Đang dao động Top 3-5</div>
+                    </div>
+                    <div class="badge badge-warning">Cam kết: Top 1</div>
+                </div>
+
+                <div class="kpi-row">
+                    <div>
+                        <div class="kpi-name">Traffic Website</div>
+                        <div class="kpi-target">Mục tiêu tăng trưởng traffic</div>
+                    </div>
+                    <div class="badge badge-info">Giữ nguyên như ban đầu</div>
+                </div>
+            </div>
+
+            <!-- 4. Website mới -->
+            <div class="danger-wrap">
+                <div class="danger-title">
+                    4. Quy Định Chuyển Đổi Website Mới
+                </div>
+                <p style="font-weight: 600; margin-bottom: 25px; font-size: 1.05rem;">
+                    ⚠️ Yêu cầu: Hoàn thiện ít nhất 95% rồi mới chuyển. Do số lượng trang nhiều nếu không hoàn thiện mà chuyển luôn sẽ gây ra hậu quả:
+                </p>
+                
+                <div class="danger-list">
+                    <div class="danger-item">
+                        <h4>4.1 Sập top Google & Mất Traffic</h4>
+                        <p><b>Bị Google phạt:</b> Bài viết bị lỗi font, mất chữ sẽ bị quét và đánh giá là "nội dung rác, kém chất lượng" rồi đẩy xuống trang sau.<br><br>
+                        <b>Mất sạch traffic từ hình ảnh:</b> Lỗi ảnh, ảnh vỡ làm mất toàn bộ lượng khách tìm kiếm qua Google Hình ảnh. Web chứa nhiều link ảnh "chết" cũng bị Google trừ điểm uy tín.</p>
+                    </div>
+
+                    <div class="danger-item">
+                        <h4>4.2 Tăng tỷ lệ thoát & Khách vào là thoát, mất doanh thu</h4>
+                        <p><b>Khách bỏ đi ngay lập tức:</b> Vào web thấy chữ nghĩa lộn xộn, mất hình, khách sẽ tắt trang ngay vì tưởng web lỗi. Tỷ lệ thoát tăng vọt.<br><br>
+                        <b>Uy tín giảm, mất khách vào tay đối thủ:</b> Giao diện lỗi nhìn rất thiếu chuyên nghiệp, không ai dám để lại thông tin hay mua hàng.</p>
+                    </div>
+
+                    <div class="danger-item">
+                        <h4>4.3 Tốn thời gian sửa tay</h4>
+                        <p>Thay vì IT viết code tự động sửa hàng loạt trên bản Demo, chuyển sang web thật SEO sẽ phải đi mò từng bài để sửa thủ công rất mất thời gian.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Search Intent Modal -->
+    <div class="modal-overlay" id="searchIntentModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h4 style="color: var(--secondary); margin-bottom: 15px; font-size: 1.3rem; font-family: 'Outfit', sans-serif;">SEARCH INTENT: YẾU TỐ QUAN TRỌNG QUYẾT ĐỊNH THỨ HẠNG SEO</h4>
+            <p style="margin-bottom: 12px; font-size: 0.95rem;">Nhiều bạn thắc mắc: <i>"Tại sao bài viết của mình dài 3000 chữ, tối ưu Onpage kỹ lưỡng, Backlink đổ về ầm ầm mà vẫn không lên nổi Top 1?"</i></p>
+            <p style="margin-bottom: 25px; font-size: 0.95rem;">Câu trả lời thường nằm ở hai chữ: <b>Search Intent</b> (Ý định tìm kiếm). Trong kỷ nguyên SEO hiện đại, nếu bạn không hiểu người dùng thực sự muốn gì, mọi nỗ lực kỹ thuật đều trở nên vô nghĩa.</p>
+            
+            <h5 style="color: var(--info); margin-bottom: 8px; font-size: 1.05rem;">Search Intent là gì?</h5>
+            <p style="margin-bottom: 12px; font-size: 0.95rem;">Nói một cách đơn giản, Search Intent là mục đích, ý định hoặc mong muốn thực sự ẩn sau mỗi truy vấn của người dùng trên công cụ tìm kiếm. Nó trả lời cho câu hỏi: <i>"Tại sao người dùng lại tìm kiếm từ khóa này?"</i>.</p>
+            <p style="margin-bottom: 25px; font-size: 0.95rem;">Bạn cần phân biệt rõ <b>Search Intent</b> (nhu cầu bề nổi tức thời) và <b>User Insight</b> (động cơ tâm lý sâu xa). <br><span style="color: var(--text-muted);">Ví dụ: Người tìm "kem trị mụn" có Intent là tìm sản phẩm giải quyết vấn đề da, nhưng Insight của họ là khao khát sự tự tin và vẻ đẹp.</span></p>
+
+            <h5 style="color: var(--info); margin-bottom: 8px; font-size: 1.05rem;">Tại sao Search Intent lại quan trọng "sống còn" với SEO?</h5>
+            <ul style="padding-left: 20px; margin-bottom: 25px; font-size: 0.95rem;">
+                <li style="margin-bottom: 8px;"><b>Thỏa mãn thuật toán Google:</b> Sứ mệnh của Google là cung cấp kết quả hữu dụng nhất. Nếu nội dung của bạn không giải quyết được vấn đề người dùng đang gặp phải, Google sẽ không xếp hạng trang đó ở vị trí cao, bất kể bạn tối ưu kỹ thuật tốt thế nào.</li>
+                <li style="margin-bottom: 8px;"><b>Cải thiện chỉ số User Signals:</b> Hiểu đúng Intent giúp giảm tỷ lệ thoát (Bounce Rate) và tăng thời gian trên trang (Time on Page) vì người dùng tìm thấy đúng thứ họ cần.</li>
+                <li style="margin-bottom: 8px;"><b>Tăng tỷ lệ chuyển đổi (CR):</b> Khi bạn đưa đúng nội dung vào đúng giai đoạn của phễu Marketing, việc biến người truy cập thành khách hàng sẽ trở nên tự nhiên hơn.</li>
+                <li style="margin-bottom: 8px;"><b>Chiếm lĩnh Featured Snippet (Top 0):</b> Tối ưu đúng ý định trả lời câu hỏi nhanh giúp bạn dễ dàng xuất hiện tại các vị trí nổi bật của Google.</li>
+            </ul>
+
+            <h5 style="color: var(--info); margin-bottom: 8px; font-size: 1.05rem;">4 Loại Search Intent phổ biến bạn nhất định phải biết</h5>
+            <ul style="padding-left: 20px; margin-bottom: 25px; font-size: 0.95rem;">
+                <li style="margin-bottom: 8px;"><b>Informational (Thông tin):</b> Người dùng muốn học hỏi hoặc giải đáp thắc mắc (Ví dụ: "SEO là gì", "Cách nấu phở").</li>
+                <li style="margin-bottom: 8px;"><b>Navigational (Điều hướng):</b> Người dùng muốn truy cập vào một website cụ thể (Ví dụ: "Facebook login", "Nghiện SEO").</li>
+                <li style="margin-bottom: 8px;"><b>Commercial Investigation (Điều tra thương mại):</b> Giai đoạn cân nhắc, so sánh các lựa chọn (Ví dụ: "Top điện thoại dưới 10 triệu", "Review iPhone 15").</li>
+                <li style="margin-bottom: 8px;"><b>Transactional (Giao dịch):</b> Người dùng đã sẵn sàng mua hàng hoặc thực hiện hành động (Ví dụ: "Mua iPhone 15 Pro Max", "Đăng ký khóa học SEO").</li>
+            </ul>
+
+            <h5 style="color: var(--info); margin-bottom: 8px; font-size: 1.05rem;">Bí kíp tối ưu Search Intent thực chiến</h5>
+            <p style="margin-bottom: 8px; font-size: 0.95rem;">Để tối ưu hiệu quả, đừng chỉ đoán mò, hãy áp dụng quy trình sau:</p>
+            <ul style="padding-left: 20px; margin-bottom: 0; font-size: 0.95rem;">
+                <li style="margin-bottom: 8px;"><b>Phân tích SERP (Trang kết quả tìm kiếm):</b> Hãy nhìn vào Top 10. Nếu Google đang hiển thị toàn bài Blog hướng dẫn, đừng cố dùng trang bán hàng để SEO từ khóa đó.</li>
+                <li style="margin-bottom: 8px;"><b>Áp dụng Framework "3Cs":</b>
+                    <ul style="padding-left: 20px; margin-top: 6px;">
+                        <li style="margin-bottom: 4px;"><b>Content Type:</b> Loại nội dung (Blog, sản phẩm, danh mục hay video?).</li>
+                        <li style="margin-bottom: 4px;"><b>Content Format:</b> Định dạng (Hướng dẫn, danh sách listicle, hay bài so sánh?).</li>
+                        <li style="margin-bottom: 4px;"><b>Content Angle:</b> Góc nhìn độc đáo (Dành cho người mới, nhanh nhất, rẻ nhất?).</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 8px;"><b>Tối ưu cấu trúc:</b> Trả lời trực tiếp câu hỏi ngay trong 100 chữ đầu tiên để giữ chân người dùng và tối ưu cho AI Overview.</li>
+                <li><b>Xây dựng Internal Link theo hành trình:</b> Dẫn dắt người dùng từ bài viết Thông tin sang bài So sánh và cuối cùng là trang Giao dịch.</li>
+            </ul>
+            <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed rgba(26, 35, 126, 0.1); text-align: right; font-style: italic; font-size: 0.9rem; color: var(--text-muted);">
+                Nguồn: Group Nghiệp SEO
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('searchIntentModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Ngăn cuộn nền
+        }
+
+        function closeModal(event) {
+            document.getElementById('searchIntentModal').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Cho phép cuộn nền
+        }
+    </script>
+</body>
+</html>
